@@ -1,0 +1,27 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/enemy.gd" id="e1"]
+
+[ext_resource type="Texture2D" path="res://assets/guardian.svg" id="e2"]
+
+[sub_resource type="SpriteFrames" id="s1"]
+animations = [{"frames":[{"duration":1.0,"texture":ExtResource("e2")}],"loop":true,"name":&"idle","speed":4.0},{"frames":[{"duration":1.0,"texture":ExtResource("e2")}],"loop":true,"name":&"walk","speed":9.0}]
+
+[sub_resource type="CircleShape2D" id="s2"]
+radius = 28
+
+[node name="Guardian" type="CharacterBody2D" groups=["enemies"]]
+script = ExtResource("e1")
+boss = true
+max_hp = 32
+speed = 65
+collision_layer = 4
+collision_mask = 1
+
+[node name="Collision" type="CollisionShape2D" parent="."]
+shape = SubResource("s2")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -25)
+sprite_frames = SubResource("s1")
+animation = &"idle"
